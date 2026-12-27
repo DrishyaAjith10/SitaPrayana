@@ -1,0 +1,69 @@
+/* ---------- COLOURS ---------- */
+:root{
+  --maroon:#60131D; --terracotta:#A83F24; --orange:#D87532;
+  --mustard:#D8A83D; --olive:#667447; --cream:#F7E2C1; --ink:#3D2415;
+}
+
+/* ---------- BASICS ---------- */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 1.05rem/1.65 "Mulish",sans-serif}
+h1,h2,h3{font-family:Cormorant Garamond ,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.1rem,5.5vw,3.6rem);margin-bottom:12px}
+h2{font-size:2.1rem;margin-bottom:12px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.btn{display:inline-block;margin-top:18px;padding:12px 24px;border-radius:40px;background:var(--mustard);color:var(--ink);font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* ---------- HEADER ---------- */
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 32px;background:url(../images/backgrounds/cream-pattern.png)}
+header img{display:block;width:104px}
+nav a{display:inline-block;margin:0 14px;padding:4px 0;color:var(--maroon);font:1.15rem Cormorant Garamond ,serif;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--maroon)}
+
+/* ---------- MAROON AREAS (top + contact) ---------- */
+.maroon{background:var(--maroon) url(../images/backgrounds/maroon-mandala.webp) center bottom/cover;color:var(--cream);position:relative;padding:60px 0 94px}
+.maroon::before,.maroon::after{content:"";position:absolute;left:0;right:0;background-repeat:repeat-x;background-size:auto 100%}
+.maroon::before{top:0;height:36px;background-image:url(../images/backgrounds/border-top.png)}
+.maroon::after{bottom:0;height:56px;background-image:url(../images/backgrounds/border-bottom.png)}
+footer{text-align:center;padding-left:20px!important;padding-right:20px!important}
+
+/* ---------- TOP SECTION ---------- */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.arch{height:420px;display:grid;place-items:center;border:3px solid var(--mustard);border-radius:50% 50% 8px 8px/38% 38% 8px 8px;background:var(--cream)}
+.arch img{width:75%;height:75%;object-fit:contain;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* ---------- ABOUT US ---------- */
+.about{background:url(../images/backgrounds/cream-pattern.png);padding:70px 0;min-height:440px;position:relative}
+.about .wrap{max-width:720px;text-align:center}
+.about::after{content:"";position:absolute;left:0;bottom:0;width:190px;height:330px;background:url(../images/backgrounds/lady.png) left bottom/contain no-repeat}
+.kolam{height:60px;background:url(../images/backgrounds/kolam-divider.png) center/auto 100% repeat-x}
+
+/* ---------- PRODUCTS ---------- */
+.products{background:var(--olive) url(../images/backgrounds/olive-mandalas.webp);color:#fff;padding:60px 0}
+.arrows button{width:46px;height:46px;margin-right:8px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 20px}
+.card{flex:0 0 min(300px,78vw);scroll-snap-align:start;text-align:center}
+.card h3{margin-top:12px;font-size:1.4rem}
+.pic{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:2px solid var(--mustard);border-radius:18px;background:#F3E9D6;color:var(--ink)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pic svg{width:80%;height:80%}
+.card:hover .pic img{transform:scale(1.05)}
+
+/* ---------- CONTACT ---------- */
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:24px 0}
+.actions .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-width:200px;margin:0;background:var(--cream);color:var(--maroon);border:2px solid var(--mustard);transition:transform .2s,background .2s}
+.actions .btn:hover{background:var(--mustard);transform:translateY(-3px)}
+.actions svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.social a{margin:0 8px;color:var(--mustard);font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+
+/* ---------- PHONES ---------- */
+@media(max-width:720px){
+  header{justify-content:center}
+  .hero{grid-template-columns:1fr;text-align:center}
+  .arch{height:340px}
+  .about{padding-bottom:250px}
+  .about::after{width:130px;height:226px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
