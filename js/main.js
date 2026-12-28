@@ -38,12 +38,18 @@ connect("mail", EMAIL, `mailto:${EMAIL}?subject=Quotation%20request&body=${text}
 connect("wa", WHATSAPP, `https://wa.me/${WHATSAPP}?text=${text}`);
 connect("insta", INSTAGRAM, INSTAGRAM);
 connect("fb", FACEBOOK, FACEBOOK);
-// Changes the top picture every 4 seconds
+
+// Changes the top picture with a soft fade
 let current = 0;
+const heroImage = document.getElementById("hero-img");
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   setInterval(() => {
-    current = (current + 1) % TOP_IMAGES.length;
-    document.getElementById("hero-img").src = `images/products/${TOP_IMAGES[current]}`;
+    heroImage.classList.add("fade");
+    setTimeout(() => {
+      current = (current + 1) % TOP_IMAGES.length;
+      heroImage.onload = () => heroImage.classList.remove("fade");
+      heroImage.src = `images/products/${TOP_IMAGES[current]}`;
+    }, 400);
   }, 4000);
 }
