@@ -1,5 +1,5 @@
 // ===== EDIT YOUR DETAILS HERE =====
-const PHONE = "+91 9143342557";     // with country code, e.g. "+91XXXXXXXXXX"
+const PHONE = "+91 8848388271";     // with country code, e.g. "+91XXXXXXXXXX"
 const WHATSAPP = "919143342557";  // digits only, e.g. "91XXXXXXXXXX"
 const EMAIL = "sitaprayana@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/sitaprayana";  // full address, starting with https://
